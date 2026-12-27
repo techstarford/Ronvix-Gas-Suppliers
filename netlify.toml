@@ -1,0 +1,8 @@
+# Netlify settings: the website is the "frontend" folder, no build step.
+[build]
+  publish = "frontend"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"

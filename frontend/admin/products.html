@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - RonVick Gas Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/admin/admin.css">
+</head>
+<body data-page="products">
+    <!-- Shown when the visitor is not a logged-in administrator -->
+    <div class="admin-gate" id="adminGate">
+        <form class="gate-card" id="gateForm">
+            <h2><i class="fas fa-fire" style="color:var(--primary-color)"></i> RonVick Admin</h2>
+            <p>Administrators only. Please log in.</p>
+            <div id="gateMessage"></div>
+            <input type="email" id="gateEmail" placeholder="Email" autocomplete="username" required>
+            <input type="password" id="gatePassword" placeholder="Password" autocomplete="current-password" required>
+            <button type="submit" class="btn btn-primary">Log in</button>
+            <a href="/">Back to the shop</a>
+        </form>
+    </div>
+
+    <div class="admin-wrapper" id="adminApp" style="display:none">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <div class="logo"><i class="fas fa-fire"></i><span>RonVick Admin</span></div>
+            </div>
+            <nav class="admin-sidebar-nav">
+                <a href="/admin/"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="/admin/products.html" class="active"><i class="fas fa-box"></i> Products</a>
+                <a href="/admin/orders.html"><i class="fas fa-shopping-cart"></i> Orders</a>
+                <a href="/admin/users.html"><i class="fas fa-users"></i> Users</a>
+                <a href="/"><i class="fas fa-store"></i> View Shop</a>
+                <a href="#" id="adminLogout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </nav>
+        </aside>
+        <main class="admin-main">
+            <div class="admin-top-bar">
+                <div class="admin-page-title"><h1>Products</h1></div>
+                <div class="admin-user">
+                    <span id="adminName"></span>
+                    <i class="fas fa-user-circle" style="font-size: 32px; color: var(--primary-color);"></i>
+                </div>
+            </div>
+            <div class="admin-content">
+                <div class="admin-toolbar">
+                    <input type="search" id="productSearch" placeholder="Search products...">
+                    <button class="btn btn-primary" id="addProductBtn"><i class="fas fa-plus"></i> Add product</button>
+                </div>
+                <div class="admin-table-wrap"><table class="admin-table">
+                    <thead><tr><th></th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+                    <tbody id="productsTable"></tbody>
+                </table></div>
+
+                <div class="admin-modal" id="productModal">
+                    <div class="admin-modal-card">
+                        <button class="admin-modal-close" id="closeProductModal" aria-label="Close">&times;</button>
+                        <h2 id="productFormTitle">Add product</h2>
+                        <form class="admin-form" id="productForm">
+                            <input type="hidden" id="pId">
+                            <div class="form-group"><label for="pName">Name *</label><input type="text" id="pName" required maxlength="200"></div>
+                            <div class="form-row">
+                                <div class="form-group"><label for="pCategory">Category *</label>
+                                    <input type="text" id="pCategory" required list="categoryList" placeholder="e.g. LPG Cylinders">
+                                    <datalist id="categoryList"><option value="LPG Cylinders"><option value="Refill"><option value="Accessories"><option value="Safety Equipment"></datalist></div>
+                                <div class="form-group"><label for="pBrand">Brand</label><input type="text" id="pBrand" maxlength="80"></div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group"><label for="pPrice">Price (UGX) *</label><input type="number" id="pPrice" min="0" step="any" required></div>
+                                <div class="form-group"><label for="pOldPrice">Old price (UGX)</label><input type="number" id="pOldPrice" min="0" step="any"></div>
+                            </div>
+                            <div class="form-group"><label for="pImage">Image path or URL</label><input type="text" id="pImage" placeholder="/assets/images/products/6kg.jpg"></div>
+                            <div class="form-row">
+                                <div class="form-group"><label for="pBadge">Badge</label>
+                                    <select id="pBadge"><option value="">None</option><option value="new">New</option><option value="best-seller">Best seller</option><option value="discount">Discount</option></select></div>
+                                <div class="form-group check-row"><input type="checkbox" id="pInStock" checked><label for="pInStock" style="margin:0">In stock</label></div>
+                            </div>
+                            <div class="form-group"><label for="pDescription">Description</label><textarea id="pDescription" rows="3"></textarea></div>
+                            <button type="submit" class="btn btn-primary">Save product</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="/assets/js/admin/admin.js"></script>
+</body>
+</html>
